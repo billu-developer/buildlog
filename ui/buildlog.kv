@@ -1,0 +1,524 @@
+#:kivy 2.3.0
+#:import MDScreen kivymd.uix.screen.MDScreen
+#:import MDCard kivymd.uix.card.MDCard
+#:import MDFloatingActionButton kivymd.uix.button.MDFloatingActionButton
+#:import MDIconButton kivymd.uix.button.MDIconButton
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+#:import MDTextField kivymd.uix.textfield.MDTextField
+#:import MDTopAppBar kivymd.uix.toolbar.MDTopAppBar
+#:import MDLabel kivymd.uix.label.MDLabel
+#:import MDProgressBar kivymd.uix.progressbar.MDProgressBar
+#:import WelcomeScreen ui.screens.WelcomeScreen
+#:import HomeScreen ui.screens.HomeScreen
+#:import ViewProjectScreen ui.screens.ViewProjectScreen
+#:import SettingsScreen ui.screens.SettingsScreen
+
+<GlassCard@MDCard>:
+    elevation: 0
+    radius: [20]
+    md_bg_color: 1, 1, 1, 0.7
+    canvas.before:
+        Color:
+            rgba: 1, 0.95, 0.9, 0.15
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [20]
+        Color:
+            rgba: 1, 0.7, 0.4, 0.3
+        Line:
+            rounded_rectangle: [self.x, self.y, self.width, self.height, 20, 20, 20, 20]
+            width: 1.5
+
+<GradientBackground@Widget>:
+    canvas.before:
+        Color:
+            rgba: 1, 0.98, 0.95, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: 1, 0.85, 0.6, 0.15
+        Ellipse:
+            pos: self.x - self.width * 0.3, self.y + self.height * 0.6
+            size: self.width * 1.2, self.height * 0.8
+        Color:
+            rgba: 1, 0.7, 0.4, 0.1
+        Ellipse:
+            pos: self.x + self.width * 0.2, self.y - self.height * 0.2
+            size: self.width * 0.9, self.height * 0.7
+
+MDScreenManager:
+    WelcomeScreen:
+        name: "welcome"
+    HomeScreen:
+        name: "home"
+    ViewProjectScreen:
+        name: "view"
+    SettingsScreen:
+        name: "settings"
+
+<WelcomeScreen>:
+    MDFloatLayout:
+        GradientBackground:
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(40)
+            spacing: dp(30)
+            pos_hint: {"center_x": 0.5, "center_y": 0.55}
+            size_hint: 0.85, None
+            height: dp(400)
+            
+            Widget:
+                size_hint_y: None
+                height: dp(20)
+            
+            GlassCard:
+                orientation: "vertical"
+                padding: dp(30)
+                spacing: dp(20)
+                size_hint: 1, None
+                height: dp(320)
+                
+                MDIcon:
+                    icon: "notebook-edit-outline"
+                    halign: "center"
+                    font_size: dp(90)
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.6, 0.3, 1
+                    size_hint_y: None
+                    height: dp(100)
+                
+                MDLabel:
+                    text: "BuildLog"
+                    halign: "center"
+                    font_style: "H3"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.5, 0.2, 1
+                    bold: True
+                    size_hint_y: None
+                    height: dp(60)
+                
+                MDLabel:
+                    text: "Build Through the Fall"
+                    halign: "center"
+                    font_style: "H6"
+                    theme_text_color: "Custom"
+                    text_color: 0.4, 0.3, 0.25, 0.8
+                    size_hint_y: None
+                    height: dp(40)
+                
+                Widget:
+                    size_hint_y: None
+                    height: dp(10)
+                
+                MDRaisedButton:
+                    text: "Get Started"
+                    md_bg_color: 1, 0.6, 0.3, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: dp(18)
+                    size_hint: 1, None
+                    height: dp(56)
+                    elevation: 8
+                    radius: [28]
+                    on_release: root.manager.current = "home"
+
+<ProjectCard@MDCard>:
+    pid: 0
+    title: ""
+    next_step: ""
+    learned: ""
+    progress: 0
+    orientation: "vertical"
+    padding: dp(20)
+    spacing: dp(12)
+    size_hint: 1, None
+    height: dp(160)
+    elevation: 0
+    radius: [20]
+    md_bg_color: 1, 1, 1, 0.8
+    ripple_behavior: True
+    on_release: app.root.get_screen("home").open_project(self.pid)
+    
+    canvas.before:
+        Color:
+            rgba: 1, 0.95, 0.9, 0.2
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [20]
+        Color:
+            rgba: 1, 0.65, 0.35, 0.4
+        Line:
+            rounded_rectangle: [self.x, self.y, self.width, self.height, 20, 20, 20, 20]
+            width: 2
+    
+    MDBoxLayout:
+        orientation: "horizontal"
+        spacing: dp(16)
+        size_hint_y: None
+        height: dp(110)
+        
+        MDIcon:
+            icon: "cube-outline"
+            theme_text_color: "Custom"
+            text_color: 1, 0.6, 0.3, 1
+            font_size: dp(48)
+            size_hint: None, None
+            size: dp(48), dp(48)
+            pos_hint: {"center_y": 0.5}
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(6)
+            
+            MDLabel:
+                text: root.title
+                font_style: "H6"
+                bold: True
+                theme_text_color: "Custom"
+                text_color: 0.3, 0.2, 0.15, 1
+                size_hint_y: None
+                height: dp(30)
+            
+            MDLabel:
+                text: f"Next: {root.next_step or 'Not set'}"
+                font_style: "Body2"
+                theme_text_color: "Custom"
+                text_color: 0.5, 0.4, 0.3, 0.9
+                size_hint_y: None
+                height: dp(24)
+            
+            MDLabel:
+                text: f"💡 {root.learned[:35] + '...' if len(root.learned) > 35 else root.learned}"
+                font_style: "Caption"
+                theme_text_color: "Custom"
+                text_color: 0.6, 0.5, 0.4, 0.8
+                size_hint_y: None
+                height: dp(20)
+    
+    MDProgressBar:
+        value: root.progress
+        color: 1, 0.6, 0.3, 1
+        size_hint_y: None
+        height: dp(8)
+        radius: [4]
+
+<HomeScreen>:
+    MDFloatLayout:
+        GradientBackground:
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            
+            MDTopAppBar:
+                title: "My Projects"
+                md_bg_color: 1, 0.6, 0.3, 0.95
+                elevation: 0
+                right_action_items: [["cog-outline", lambda x: root.open_settings()]]
+                left_action_items: [["notebook-outline", lambda x: None]]
+                specific_text_color: 1, 1, 1, 1
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: dp(20)
+                spacing: dp(16)
+                
+                ScrollView:
+                    do_scroll_x: False
+                    
+                    MDGridLayout:
+                        id: projects_container
+                        cols: 1
+                        spacing: dp(16)
+                        padding: dp(4)
+                        size_hint_y: None
+                        height: self.minimum_height
+        
+        MDFloatingActionButton:
+            icon: "plus"
+            md_bg_color: 1, 0.6, 0.3, 1
+            pos_hint: {"center_x": 0.85, "center_y": 0.1}
+            on_release: root.open_add_project()
+            elevation: 12
+
+<ViewProjectScreen>:
+    pid: 0
+    project_title: ""
+    
+    MDFloatLayout:
+        GradientBackground:
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            
+            MDTopAppBar:
+                title: root.project_title
+                md_bg_color: 1, 0.6, 0.3, 0.95
+                elevation: 0
+                left_action_items: [["arrow-left", lambda x: root.go_back()]]
+                right_action_items: [["delete-outline", lambda x: root.delete_project()]]
+                specific_text_color: 1, 1, 1, 1
+            
+            ScrollView:
+                MDBoxLayout:
+                    orientation: "vertical"
+                    padding: dp(20)
+                    spacing: dp(20)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    
+                    GlassCard:
+                        orientation: "vertical"
+                        padding: dp(20)
+                        spacing: dp(16)
+                        size_hint: 1, None
+                        height: self.minimum_height
+                        
+                        MDLabel:
+                            text: "📝 What went wrong"
+                            font_style: "Subtitle1"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: 1, 0.6, 0.3, 1
+                            size_hint_y: None
+                            height: dp(28)
+                        
+                        MDLabel:
+                            id: what_label
+                            font_style: "Body2"
+                            theme_text_color: "Custom"
+                            text_color: 0.3, 0.2, 0.15, 0.9
+                            size_hint_y: None
+                            height: self.texture_size[1]
+                        
+                        Widget:
+                            size_hint_y: None
+                            height: dp(12)
+                        
+                        MDLabel:
+                            text: "💡 What was learned"
+                            font_style: "Subtitle1"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: 1, 0.6, 0.3, 1
+                            size_hint_y: None
+                            height: dp(28)
+                        
+                        MDLabel:
+                            id: learned_label
+                            font_style: "Body2"
+                            theme_text_color: "Custom"
+                            text_color: 0.3, 0.2, 0.15, 0.9
+                            size_hint_y: None
+                            height: self.texture_size[1]
+                        
+                        Widget:
+                            size_hint_y: None
+                            height: dp(12)
+                        
+                        MDLabel:
+                            text: "🎯 Next step"
+                            font_style: "Subtitle1"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: 1, 0.6, 0.3, 1
+                            size_hint_y: None
+                            height: dp(28)
+                        
+                        MDLabel:
+                            id: next_label
+                            font_style: "Body2"
+                            theme_text_color: "Custom"
+                            text_color: 0.3, 0.2, 0.15, 0.9
+                            size_hint_y: None
+                            height: self.texture_size[1]
+                    
+                    GlassCard:
+                        orientation: "vertical"
+                        padding: dp(20)
+                        spacing: dp(16)
+                        size_hint: 1, None
+                        height: dp(260)
+                        
+                        MDLabel:
+                            text: "📊 Add Progress Update"
+                            font_style: "Subtitle1"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: 1, 0.6, 0.3, 1
+                            size_hint_y: None
+                            height: dp(28)
+                        
+                        MDTextField:
+                            id: percent_input
+                            hint_text: "Progress % (0-100)"
+                            mode: "rectangle"
+                            input_filter: "int"
+                            size_hint_y: None
+                            height: dp(56)
+                            line_color_focus: 1, 0.6, 0.3, 1
+                        
+                        MDTextField:
+                            id: note_input
+                            hint_text: "What changed? (optional)"
+                            mode: "rectangle"
+                            size_hint_y: None
+                            height: dp(56)
+                            line_color_focus: 1, 0.6, 0.3, 1
+                        
+                        MDRaisedButton:
+                            text: "Add Progress"
+                            md_bg_color: 1, 0.6, 0.3, 1
+                            text_color: 1, 1, 1, 1
+                            size_hint: 1, None
+                            height: dp(52)
+                            radius: [26]
+                            elevation: 8
+                            on_release: root.add_progress_entry()
+                    
+                    GlassCard:
+                        orientation: "vertical"
+                        padding: dp(20)
+                        size_hint: 1, None
+                        height: dp(320)
+                        
+                        MDLabel:
+                            text: "📈 Progress Over Time"
+                            font_style: "Subtitle1"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: 1, 0.6, 0.3, 1
+                            size_hint_y: None
+                            height: dp(28)
+                        
+                        BoxLayout:
+                            id: graph_container
+                    
+                    GlassCard:
+                        orientation: "vertical"
+                        padding: dp(20)
+                        size_hint: 1, None
+                        height: self.minimum_height
+                        
+                        MDLabel:
+                            text: "🕐 Progress History"
+                            font_style: "Subtitle1"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: 1, 0.6, 0.3, 1
+                            size_hint_y: None
+                            height: dp(28)
+                        
+                        MDGridLayout:
+                            id: progress_list
+                            cols: 1
+                            spacing: dp(12)
+                            size_hint_y: None
+                            height: self.minimum_height
+
+<SettingsScreen>:
+    reminder_str: "1440"
+    
+    MDFloatLayout:
+        GradientBackground:
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            
+            MDTopAppBar:
+                title: "Settings"
+                md_bg_color: 1, 0.6, 0.3, 0.95
+                left_action_items: [["arrow-left", lambda x: root.go_back()]]
+                specific_text_color: 1, 1, 1, 1
+                elevation: 0
+            
+            MDBoxLayout:
+                padding: dp(20)
+                spacing: dp(20)
+                orientation: "vertical"
+                
+                GlassCard:
+                    orientation: "vertical"
+                    padding: dp(24)
+                    spacing: dp(20)
+                    size_hint: 1, None
+                    height: dp(260)
+                    
+                    MDLabel:
+                        text: "🔔 Reminder Settings"
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: 1, 0.6, 0.3, 1
+                        size_hint_y: None
+                        height: dp(36)
+                    
+                    MDLabel:
+                        text: "How often should we remind you?"
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: 0.4, 0.3, 0.25, 0.8
+                        size_hint_y: None
+                        height: dp(24)
+                    
+                    MDTextField:
+                        id: reminder_input
+                        hint_text: "Interval in minutes (1440 = daily)"
+                        mode: "rectangle"
+                        text: root.reminder_str
+                        input_filter: "int"
+                        size_hint_y: None
+                        height: dp(56)
+                        line_color_focus: 1, 0.6, 0.3, 1
+                    
+                    MDRaisedButton:
+                        text: "Save Settings"
+                        md_bg_color: 1, 0.6, 0.3, 1
+                        text_color: 1, 1, 1, 1
+                        size_hint: 1, None
+                        height: dp(52)
+                        radius: [26]
+                        elevation: 8
+                        on_release: root.save_settings()
+                
+                GlassCard:
+                    orientation: "vertical"
+                    padding: dp(24)
+                    spacing: dp(12)
+                    size_hint: 1, None
+                    height: self.minimum_height
+                    
+                    MDLabel:
+                        text: "ℹ️ About BuildLog"
+                        font_style: "H6"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: 1, 0.6, 0.3, 1
+                        size_hint_y: None
+                        height: dp(36)
+                    
+                    MDLabel:
+                        text: "Version 1.0.0"
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: 0.4, 0.3, 0.25, 0.8
+                        size_hint_y: None
+                        height: dp(24)
+                    
+                    MDLabel:
+                        text: "Build Through the Fall 🍂"
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: 0.5, 0.4, 0.3, 0.8
+                        size_hint_y: None
+                        height: dp(24)
+                    
+                    MDLabel:
+                        text: "Celebrate progress over perfection"
+                        font_style: "Caption"
+                        theme_text_color: "Custom"
+                        text_color: 0.6, 0.5, 0.4, 0.7
+                        size_hint_y: None
+                        height: dp(24)

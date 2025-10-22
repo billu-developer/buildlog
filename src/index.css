@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-gradient-start via-gradient-end to-primary-light;
+    @apply min-h-screen font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/15 border border-white/20 rounded-3xl shadow-2xl;
+  }
+  
+  .glass-orange {
+    @apply backdrop-blur-xl bg-primary-orange/25 border border-primary-orange/30 rounded-3xl shadow-xl;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-xl bg-black/30 border border-white/10 rounded-3xl shadow-2xl;
+  }
+}
